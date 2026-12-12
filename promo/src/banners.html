@@ -1,0 +1,216 @@
+<!doctype html>
+<!--
+  Banner art for the cross-promo carousel — the source of promo/img/*.webp.
+  Each .art is the background of one card (320×84 CSS px, rendered at 2× → 640×168).
+  The left ~60% stays calm: the card's text (name, headline, "Add to Chrome")
+  is drawn over it by the extension, so it can be translated. Never put words there.
+  Re-render after an edit:  node render.mjs   (see ../README.md)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cross-promo banner art</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #e9e9ee; padding: 24px; display: grid; gap: 18px; justify-content: start; }
+
+  .art { width: 320px; height: 84px; position: relative; overflow: hidden; }
+  .abs { position: absolute; }
+  .sheet { position: absolute; background: #fff; border-radius: 7px; box-shadow: 0 12px 22px -8px rgba(12, 10, 40, .55), 0 2px 5px rgba(12, 10, 40, .18); }
+  .line { height: 4px; border-radius: 2px; background: #E6E7EE; }
+  .dots3 { display: flex; gap: 2.5px; }
+  .dots3 i { width: 4px; height: 4px; border-radius: 50%; background: #D9DAE3; display: block; }
+  .chip { position: absolute; display: flex; align-items: center; gap: 4px; padding: 0 7px; height: 17px; border-radius: 99px; font-size: 8px; font-weight: 800; letter-spacing: .01em; box-shadow: 0 8px 16px -6px rgba(0, 0, 0, .5); }
+
+  /* ---------- 1. YouTube Transcript ---------- */
+  #transcript { background: linear-gradient(115deg, #F4493D 0%, #DE2229 52%, #A90F1E 100%); }
+  #transcript .video { left: 194px; top: 8px; width: 78px; height: 48px; background: #17161F; transform: rotate(-8deg); overflow: hidden; }
+  #transcript .video .thumb { position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, #3b3550, #17161F 70%); }
+  #transcript .play { position: absolute; left: 29px; top: 14px; width: 21px; height: 16px; border-radius: 5px; background: #FF1E2D; box-shadow: 0 2px 8px rgba(255, 30, 45, .6); }
+  #transcript .play::after { content: ""; position: absolute; left: 8px; top: 4px; border-left: 7px solid #fff; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+  #transcript .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .2); }
+  #transcript .progress::before { content: ""; position: absolute; inset: 0 45% 0 0; background: #FF1E2D; }
+  #transcript .doc { left: 242px; top: 12px; width: 98px; height: 82px; transform: rotate(7deg); padding: 8px 9px; }
+  #transcript .doc b { display: block; font-size: 7.5px; font-weight: 800; color: #1B1A22; margin-bottom: 5px; letter-spacing: .01em; }
+  #transcript .row { display: flex; align-items: center; gap: 4px; margin-bottom: 4.5px; }
+  #transcript .ts { font-size: 5.5px; font-weight: 800; color: #E3262E; background: #FFE9EA; border-radius: 3px; padding: 1px 2.5px; }
+  #transcript .hl { background: #FFE58A; }
+
+  /* ---------- 2. Quick Chrome History Export ---------- */
+  #history { background: linear-gradient(115deg, #ECFAFE 0%, #D3F2FA 55%, #BCE7F4 100%); }
+  #history .list { left: 188px; top: 7px; width: 98px; height: 86px; transform: rotate(-5deg); padding: 8px 8px; }
+  #history .head { display: flex; align-items: center; gap: 4px; font-size: 7.5px; font-weight: 800; color: #0D3B66; margin-bottom: 6px; }
+  #history .clock { width: 9px; height: 9px; border-radius: 50%; border: 1.6px solid #0D3B66; position: relative; background: #4FC9E2; }
+  #history .clock::after { content: ""; position: absolute; left: 2.2px; top: 0.6px; width: 1.4px; height: 3.2px; background: #0D3B66; box-shadow: 1.2px 2px 0 -0px #0D3B66; }
+  #history .row { display: flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+  #history .fav { width: 7px; height: 7px; border-radius: 2px; flex: none; }
+  #history .time { font-size: 5.5px; font-weight: 700; color: #9AA3B5; margin-left: auto; }
+  #history .xlsx { left: 258px; top: 14px; width: 46px; height: 36px; border-radius: 8px; background: linear-gradient(160deg, #27C07C, #138A50); transform: rotate(9deg); box-shadow: 0 12px 20px -8px rgba(10, 70, 40, .6); display: grid; place-items: center; align-content: center; gap: 3px; }
+  #history .grid { width: 20px; height: 12px; border: 1.5px solid #fff; border-radius: 2px; background: linear-gradient(#fff, #fff) 50% 0/1.5px 100% no-repeat, linear-gradient(#fff, #fff) 0 50%/100% 1.5px no-repeat; }
+  #history .xlsx b { font-size: 7.5px; font-weight: 800; color: #fff; letter-spacing: .04em; }
+  #history .csv { left: 291px; top: 4px; color: #fff; background: #0D3B66; transform: rotate(-9deg); }
+
+  /* ---------- 3. To-do List & Task Manager ---------- */
+  #todo { background: linear-gradient(120deg, #7D70FF 0%, #6347F0 55%, #4C29C9 100%); }
+  #todo .card { left: 224px; top: 8px; width: 104px; height: 84px; transform: rotate(5deg); padding: 8px 10px; }
+  #todo .head { display: flex; align-items: center; justify-content: space-between; font-size: 7.5px; font-weight: 800; color: #1D1B33; margin-bottom: 7px; }
+  #todo .head span { font-size: 6px; color: #6C5CE7; background: #EFECFF; border-radius: 99px; padding: 1px 4px; }
+  #todo .row { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
+  #todo .box { width: 9px; height: 9px; border-radius: 3px; border: 1.5px solid #C9C6DA; flex: none; position: relative; }
+  #todo .box.on { background: #6C5CE7; border-color: #6C5CE7; }
+  #todo .box.on::after { content: ""; position: absolute; left: 1.9px; top: 0.4px; width: 2.6px; height: 4.6px; border: solid #fff; border-width: 0 1.4px 1.4px 0; transform: rotate(45deg); }
+  #todo .done { background: #E4E2EE; position: relative; }
+  #todo .timer { left: 184px; top: 5px; background: #fff; color: #1D1B33; transform: rotate(-9deg); }
+  #todo .timer i { width: 7px; height: 7px; border-radius: 50%; background: #FF5A4E; box-shadow: inset 0 -1.5px 0 rgba(0, 0, 0, .15); }
+
+  /* ---------- 4. Site Downloader - Website Cloner ---------- */
+  #downloader { background: radial-gradient(circle at 84% 46%, #2E3714 0%, #14160D 48%, #0A0B07 100%); }
+  #downloader .browser { left: 192px; top: 8px; width: 100px; height: 64px; transform: rotate(-7deg); background: #20231A; border: 1px solid rgba(198, 244, 50, .22); padding: 6px 7px; }
+  #downloader .bar { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
+  #downloader .dots3 i { background: #4A4F3C; }
+  #downloader .url { flex: 1; height: 5px; border-radius: 3px; background: #33372A; }
+  #downloader .hero { height: 18px; border-radius: 4px; background: linear-gradient(110deg, rgba(198, 244, 50, .35), rgba(198, 244, 50, .08)); margin-bottom: 5px; }
+  #downloader .line { background: #363A2C; }
+  #downloader .zip { left: 258px; top: 12px; width: 50px; height: 42px; border-radius: 10px; background: linear-gradient(160deg, #DBFF5C, #B4E21F); transform: rotate(8deg); box-shadow: 0 0 22px rgba(198, 244, 50, .45), 0 10px 18px -6px rgba(0, 0, 0, .7); display: grid; place-items: center; align-content: center; gap: 2px; }
+  #downloader .arrow { width: 3px; height: 9px; background: #0B0C08; border-radius: 2px; position: relative; }
+  #downloader .arrow::after { content: ""; position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%); border-top: 5px solid #0B0C08; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+  #downloader .tray { width: 20px; height: 5px; border: 2.2px solid #0B0C08; border-top: 0; border-radius: 0 0 3px 3px; margin-top: 2px; }
+  #downloader .zip b { font-size: 7px; font-weight: 800; color: #0B0C08; letter-spacing: .06em; }
+
+  /* ---------- 5. Page to PDF ---------- */
+  #pdf { background: linear-gradient(115deg, #FFF4F1 0%, #FFE3DC 58%, #FFCFC4 100%); }
+  #pdf .page { left: 188px; top: 9px; width: 72px; height: 76px; transform: rotate(-8deg); padding: 6px 7px; }
+  #pdf .bar { display: flex; gap: 4px; align-items: center; margin-bottom: 5px; }
+  #pdf .url { flex: 1; height: 4px; border-radius: 2px; background: #EEE7E5; }
+  #pdf .img { height: 20px; border-radius: 4px; background: linear-gradient(120deg, #FFD7CD, #FFAE9F); margin-bottom: 5px; }
+  #pdf .doc { left: 254px; top: 8px; width: 62px; height: 80px; transform: rotate(8deg); border-radius: 6px; padding: 0; overflow: hidden; }
+  #pdf .fold { position: absolute; right: 0; top: 0; width: 14px; height: 14px; background: linear-gradient(225deg, #FFE3DC 50%, #F1DCD7 50%); }
+  #pdf .band { margin-top: 16px; height: 17px; background: #EF3E36; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .06em; display: grid; place-items: center; }
+  #pdf .doc .lines { padding: 6px 8px; }
+  #pdf .curve { left: 232px; top: 1px; }
+
+  /* ---------- 6. Block Websites on Chrome ---------- */
+  #block { background: linear-gradient(115deg, #251C5C 0%, #17123E 55%, #0E0B27 100%); }
+  #block .glow { left: 190px; top: -70px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(242, 69, 61, .55), rgba(242, 69, 61, 0) 62%); }
+  #block .browser { left: 196px; top: 9px; width: 100px; height: 66px; transform: rotate(-7deg); background: #F5F4FB; padding: 6px 7px; }
+  #block .bar { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
+  #block .url { flex: 1; height: 5px; border-radius: 3px; background: #E3E1EE; }
+  #block .tile { height: 16px; border-radius: 4px; background: #E9E7F3; }
+  #block .lock { left: 240px; top: 9px; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(160deg, #FF5B50, #E2342B); box-shadow: 0 0 0 5px rgba(242, 69, 61, .28), 0 10px 20px -4px rgba(0, 0, 0, .55); }
+  #block .shackle { position: absolute; left: 15px; top: 9px; width: 14px; height: 13px; border: 3px solid #fff; border-bottom: 0; border-radius: 8px 8px 0 0; }
+  #block .body { position: absolute; left: 12px; top: 20px; width: 20px; height: 15px; border-radius: 4px; background: #fff; }
+  #block .body::after { content: ""; position: absolute; left: 8.5px; top: 4px; width: 3px; height: 6px; border-radius: 2px; background: #E2342B; }
+  #block .timer { left: 186px; top: 4px; background: #0E0B27; color: #fff; border: 1px solid rgba(255, 255, 255, .18); transform: rotate(-8deg); }
+  #block .timer i { width: 6px; height: 6px; border-radius: 50%; background: #3DDC84; }
+
+  /* decorative rings shared by all */
+  .ring { position: absolute; border-radius: 50%; }
+
+  /* ---------- Icons: normalized to transparent 64×64 PNG ---------- */
+  .icons { display: flex; gap: 8px; }
+  .icon { width: 32px; height: 32px; display: block; }
+  .icon img { width: 100%; height: 100%; display: block; }
+  .clip-circle img { clip-path: circle(49.5% at 50% 50%); }
+  .clip-round img { clip-path: inset(0.5px round 22%); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="art" id="transcript">
+  <div class="ring" style="left:140px;top:-46px;width:150px;height:150px;border:18px solid rgba(255,255,255,.06)"></div>
+  <div class="ring" style="right:-70px;top:-80px;width:230px;height:230px;background:radial-gradient(circle,rgba(255,255,255,.2),rgba(255,255,255,0) 62%)"></div>
+  <div class="sheet video"><div class="thumb"></div><div class="play"></div><div class="progress"></div></div>
+  <div class="sheet doc">
+    <b>Transcript</b>
+    <div class="row"><span class="ts">0:04</span><div class="line" style="width:52px"></div></div>
+    <div class="row"><span class="ts">0:12</span><div class="line hl" style="width:44px"></div></div>
+    <div class="row"><span class="ts">0:27</span><div class="line" style="width:56px"></div></div>
+    <div class="row"><span class="ts">0:41</span><div class="line" style="width:38px"></div></div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="art" id="history">
+  <div class="ring" style="left:150px;top:-50px;width:150px;height:150px;border:16px solid rgba(40,160,200,.09)"></div>
+  <div class="ring" style="right:-60px;bottom:-90px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 62%)"></div>
+  <div class="sheet list">
+    <div class="head"><span class="clock"></span>History</div>
+    <div class="row"><span class="fav" style="background:#FF4E45"></span><div class="line" style="width:44px"></div><span class="time">09:41</span></div>
+    <div class="row"><span class="fav" style="background:#4C8DF6"></span><div class="line" style="width:36px"></div><span class="time">09:38</span></div>
+    <div class="row"><span class="fav" style="background:#2DBE7E"></span><div class="line" style="width:48px"></div><span class="time">09:22</span></div>
+    <div class="row"><span class="fav" style="background:#FFB224"></span><div class="line" style="width:30px"></div><span class="time">09:05</span></div>
+  </div>
+  <div class="abs xlsx"><div class="grid"></div><b>XLSX</b></div>
+  <div class="chip csv">CSV</div>
+</div>
+
+<!-- 3 -->
+<div class="art" id="todo">
+  <div class="ring" style="left:146px;top:-48px;width:150px;height:150px;border:18px solid rgba(255,255,255,.07)"></div>
+  <div class="ring" style="right:-70px;top:-90px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,255,255,.24),rgba(255,255,255,0) 62%)"></div>
+  <div class="sheet card">
+    <div class="head">Today <span>2/3</span></div>
+    <div class="row"><span class="box on"></span><div class="line done" style="width:52px"></div></div>
+    <div class="row"><span class="box on"></span><div class="line done" style="width:40px"></div></div>
+    <div class="row"><span class="box"></span><div class="line" style="width:56px;background:#3A3752"></div></div>
+    <div class="row"><span class="box"></span><div class="line" style="width:34px"></div></div>
+  </div>
+  <div class="chip timer"><i></i>25:00</div>
+</div>
+
+<!-- 4 -->
+<div class="art" id="downloader">
+  <div class="ring" style="left:150px;top:-50px;width:150px;height:150px;border:16px solid rgba(198,244,50,.05)"></div>
+  <div class="sheet browser">
+    <div class="bar"><div class="dots3"><i></i><i></i><i></i></div><div class="url"></div></div>
+    <div class="hero"></div>
+    <div class="line" style="width:70px;margin-bottom:4px"></div>
+    <div class="line" style="width:52px"></div>
+  </div>
+  <div class="abs zip"><div class="arrow"></div><div class="tray"></div><b>ZIP</b></div>
+</div>
+
+<!-- 5 -->
+<div class="art" id="pdf">
+  <div class="ring" style="left:146px;top:-50px;width:150px;height:150px;border:16px solid rgba(239,62,54,.06)"></div>
+  <div class="ring" style="right:-60px;bottom:-90px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,.7),rgba(255,255,255,0) 62%)"></div>
+  <div class="sheet page">
+    <div class="bar"><div class="dots3"><i></i><i></i><i></i></div><div class="url"></div></div>
+    <div class="img"></div>
+    <div class="line" style="width:52px;margin-bottom:4px"></div>
+    <div class="line" style="width:40px;margin-bottom:4px"></div>
+    <div class="line" style="width:48px"></div>
+  </div>
+  <div class="sheet doc"><div class="fold"></div><div class="band">PDF</div>
+    <div class="lines"><div class="line" style="width:42px;margin-bottom:4px"></div><div class="line" style="width:34px;margin-bottom:4px"></div><div class="line" style="width:44px"></div></div>
+  </div>
+  <svg class="abs curve" width="34" height="22" viewBox="0 0 34 22" fill="none" stroke="#EF3E36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18C8 6 20 3 29 9"/><path d="M23 6.5l6.5 2.7-2.6 6.4"/></svg>
+</div>
+
+<!-- 6 -->
+<div class="art" id="block">
+  <div class="abs glow"></div>
+  <div class="ring" style="left:146px;top:-48px;width:150px;height:150px;border:18px solid rgba(255,255,255,.04)"></div>
+  <div class="sheet browser">
+    <div class="bar"><div class="dots3"><i></i><i></i><i></i></div><div class="url"></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px"><div class="tile"></div><div class="tile"></div></div>
+    <div class="line" style="width:66px;margin-bottom:4px"></div>
+    <div class="line" style="width:48px"></div>
+  </div>
+  <div class="abs lock"><div class="shackle"></div><div class="body"></div></div>
+  <div class="chip timer"><i></i>25:00</div>
+</div>
+
+<div class="icons">
+  <span class="icon" id="icon-transcript"><img src="icons/transcript.png" alt=""></span>
+  <span class="icon clip-circle" id="icon-history"><img src="icons/history.png" alt=""></span>
+  <span class="icon" id="icon-todo"><img src="icons/todo.png" alt=""></span>
+  <span class="icon clip-round" id="icon-downloader"><img src="icons/downloader.png" alt=""></span>
+  <span class="icon clip-round" id="icon-pdf"><img src="icons/pdf.png" alt=""></span>
+  <span class="icon" id="icon-block"><img src="icons/block.png" alt=""></span>
+</div>
+
+</body>
+</html>
